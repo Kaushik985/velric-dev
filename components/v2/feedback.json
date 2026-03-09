@@ -1,0 +1,60 @@
+{
+    "success": true,
+    "data": {
+        "canSubmit": true,
+        "hasSubmitted": false,
+        "interviewRequest": {
+            "id": "39ca4560-4daf-4dd2-95ce-c90205b406aa",
+            "candidate_id": "5a2005eb-383c-4ce6-9149-b27ea1186716",
+            "recruiter_id": "1afee0f5-3bb3-4ea4-bf77-3c62259517f9",
+            "interview_type": "Behavioral",
+            "context": "You have gone to the next stage",
+            "preferred_date": "2026-01-08",
+            "preferred_time": "09:00:00",
+            "message": null,
+            "status": "accepted",
+            "created_at": "2026-01-08T13:47:41.308467+00:00",
+            "updated_at": "2026-01-08T13:48:02.501+00:00",
+            "application_ids": [],
+            "start_time": "09:00:00",
+            "end_time": "10:00:00",
+            "google_calendar_event_id": null,
+            "google_meet_link": "https://us05web.zoom.us/j/83077279551?pwd=cSV3fEDbTwLP7H5GdUNg0Gbewm2nth.1",
+            "scheduled_datetime": "2026-01-08T08:00:00+00:00",
+            "calendar_event_id": null,
+            "recruiter_calendar_event_id": null,
+            "candidate_calendar_event_id": null,
+            "timezone": "UTC",
+            "recruiter_timezone": "Africa/Lagos",
+            "job_posting_id": "51f381c9-b863-4c69-87ca-139c30e5acaf",
+            "interview_status": "awaiting-feedback",
+            "scheduled_start_time": null,
+            "scheduled_end_time": null,
+            "actual_start_time": null,
+            "actual_end_time": null,
+            "recruiter_joined_at": null,
+            "candidate_joined_at": null,
+            "round_number": 1,
+            "previous_interview_id": null,
+            "current_stage": 2,
+            "stage_name": "Behavioral",
+            "is_final_stage": true,
+            "candidate": {
+                "id": "5a2005eb-383c-4ce6-9149-b27ea1186716",
+                "name": "Tobiloba salau",
+                "email": "tobiloba.a.salau@gmail.com"
+            },
+            "recruiter": {
+                "id": "1afee0f5-3bb3-4ea4-bf77-3c62259517f9",
+                "name": "Salau",
+                "email": "oluwatobi.salau@miva.edu.ng"
+            },
+            "job_posting": {
+                "id": "51f381c9-b863-4c69-87ca-139c30e5acaf",
+                "job_title": "Software Engineer",
+                "department": "Engineering",
+                "total_stages": 2
+            }
+        }
+    }
+}

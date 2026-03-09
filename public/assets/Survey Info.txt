@@ -1,0 +1,529 @@
+Step 1: Basic Information
+Full Name - Text input (max 50 characters)
+Education Level - Dropdown:
+High School
+Some College
+Bachelors Degree
+Masters Degree
+PhD
+Self-Taught
+Other
+Current Industry :
+Technology
+Finance
+Marketing
+Product Management
+Education
+Year of Graduation - Dropdown (1980-2040):
+
+When Can You Start? 
+Immediately
+2 Weeks
+1 Month
+2+ Months
+Interview Availability - Schedule slots with Timezone:
+Timezone - Auto-detected, user can change
+Weekly Availability - Multiple day/time slots (Day + Start Time + End Time)
+Days available: Monday through Sunday
+Time slots: 12:00 AM through 11:00 PM (hourly intervals)
+
+
+Users choose their focus:
+
+Technical - Focus on coding, development, and technical skills
+Non-Technical - Focus on management, business, and soft skills
+
+
+Users can select up to 2 options depending on their industry:
+
+Technology:
+Web Development (Frontend / Backend)
+Mobile App Development
+Artificial Intelligence & Machine Learning
+Data Science & Analytics
+Cloud Computing & DevOps
+Cybersecurity
+Software Architecture & System Design
+Blockchain & Web3
+Internet of Things (IoT)
+Finance:
+Financial Analysis & Modeling
+Investment Banking
+Corporate Finance
+Risk Management
+Accounting & Auditing
+Private Equity
+Wealth Management
+Compliance & Regulatory Affairs
+Consulting
+Marketing:
+Digital Marketing
+Content Marketing & Copywriting
+Social Media Marketing
+Growth Marketing
+Brand Management
+SEO & SEM
+Performance Marketing (Ads & Funnels)
+Market Research & Consumer Insights
+Influencer & Community Marketing
+Product Management:
+Product Strategy & Vision
+User Research & Customer Discovery
+Roadmapping & Prioritization
+Agile & Scrum Methodologies
+UX/UI Collaboration
+Product Analytics
+Go-To-Market Strategy
+Stakeholder Management
+Product Growth & Scaling
+Education:
+Teaching & Instructional Design
+Curriculum Development
+Educational Technology (EdTech)
+Assessment & Evaluation
+Student Engagement Strategies
+Online & Blended Learning
+Academic Research
+Training & Corporate Learning
+Mentoring & Coaching
+
+Step 4: Sub-Areas
+Detailed specializations under each mission focus (6 options per focus area - 
+
+ 'Web Development (Frontend / Backend)': [
+    'Frontend Frameworks (React.js, Next.js, Vue.js, Angular)',
+    'Backend Frameworks (Node.js, Express, Django, FastAPI)',
+    'API Design (REST, GraphQL)',
+    'Databases (PostgreSQL, MongoDB, MySQL)',
+    'Full-Stack Development (MERN, MEVN, JAMstack)',
+    'Web Performance & Optimization'
+  ],
+  'Mobile App Development': [
+    'Android Development (Kotlin, Java)',
+    'iOS Development (Swift, SwiftUI)',
+    'Cross-Platform (Flutter, React Native)',
+    'App Architecture (MVVM, Clean Architecture)',
+    'Mobile UI/UX Design',
+    'App Deployment & Play Store Optimization'
+  ],
+  'Artificial Intelligence & Machine Learning': [
+    'Supervised & Unsupervised Learning',
+    'Deep Learning (CNNs, RNNs, Transformers)',
+    'Natural Language Processing (NLP)',
+    'Computer Vision',
+    'Model Training & Evaluation',
+    'Model Deployment & MLOps'
+  ],
+  'Data Science & Analytics': [
+    'Data Cleaning & Preprocessing',
+    'Exploratory Data Analysis (EDA)',
+    'Statistical Analysis',
+    'Data Visualization (Tableau, Power BI, Matplotlib)',
+    'Predictive Analytics',
+    'SQL & Big Data Tools (Spark, Hadoop)'
+  ],
+  'Cloud Computing & DevOps': [
+    'Cloud Platforms (AWS, Azure, GCP)',
+    'Containerization (Docker, Kubernetes)',
+    'CI/CD Pipelines',
+    'Infrastructure as Code (Terraform)',
+    'Cloud Security & Cost Optimization',
+    'Monitoring & Logging (Prometheus, Grafana)'
+  ],
+  'Cybersecurity': [
+    'Network Security',
+    'Application Security',
+    'Ethical Hacking & Penetration Testing',
+    'Security Operations (SOC)',
+    'Identity & Access Management (IAM)',
+    'Cyber Law & Compliance'
+  ],
+  'Software Architecture & System Design': [
+    'Low-Level Design (LLD)',
+    'High-Level Design (HLD)',
+    'Microservices Architecture',
+    'Scalability & Load Balancing',
+    'Design Patterns',
+    'Distributed Systems'
+  ],
+  'Blockchain & Web3': [
+    'Blockchain Fundamentals',
+    'Smart Contract Development (Solidity)',
+    'DeFi Applications',
+    'NFTs & Token Standards',
+    'Web3 Frontend Integration',
+    'Blockchain Security & Auditing'
+  ],
+  'Internet of Things (IoT)': [
+    'Embedded Systems & Microcontrollers',
+    'IoT Sensors & Hardware',
+    'Communication Protocols (MQTT, HTTP)',
+    'IoT Cloud Platforms',
+    'Edge Computing',
+    'IoT Security'
+  ],
+
+  // FINANCE
+  'Financial Analysis & Modeling': [
+    'Financial Statement Analysis',
+    'Excel & Advanced Spreadsheets',
+    'Valuation Models (DCF, Comparables)',
+    'Forecasting & Budgeting',
+    'Scenario & Sensitivity Analysis',
+    'Business Performance Metrics'
+  ],
+  'Investment Banking': [
+    'Mergers & Acquisitions (M&A)',
+    'Equity & Debt Financing',
+    'Pitch Deck Creation',
+    'Due Diligence',
+    'Deal Structuring',
+    'Financial Valuation Techniques'
+  ],
+  'Corporate Finance': [
+    'Capital Budgeting',
+    'Working Capital Management',
+    'Cost of Capital',
+    'Corporate Valuation',
+    'Financial Risk Assessment',
+    'Treasury Management'
+  ],
+  'Risk Management': [
+    'Market Risk',
+    'Credit Risk',
+    'Operational Risk',
+    'Risk Modeling',
+    'Stress Testing',
+    'Enterprise Risk Management (ERM)'
+  ],
+  'Accounting & Auditing': [
+    'Financial Accounting',
+    'Management Accounting',
+    'Auditing Standards',
+    'Taxation Basics',
+    'IFRS & GAAP',
+    'Internal Controls'
+  ],
+  'Private Equity': [
+    'Deal Sourcing & Origination',
+    'Due Diligence',
+    'Valuation & Financial Modeling',
+    'Portfolio Operations / Value Creation',
+    'Investment Strategy',
+    'Exit Strategy & Execution'
+  ],
+  'Wealth Management': [
+    'Portfolio Management',
+    'Asset Allocation',
+    'Investment Advisory',
+    'Client Relationship Management',
+    'Retirement Planning',
+    'Alternative Investments'
+  ],
+  'Compliance & Regulatory Affairs': [
+    'Financial Regulations',
+    'KYC & AML',
+    'Risk & Compliance Frameworks',
+    'Regulatory Reporting',
+    'Corporate Governance',
+    'Ethics in Finance'
+  ],
+  'Consulting': [
+    'Strategy Consulting',
+    'Operations Consulting',
+    'Management Consulting',
+    'Technology Consulting',
+    'Financial Advisory / Consulting',
+    'Risk & Compliance Consulting'
+  ],
+
+  // MARKETING
+  'Digital Marketing': [
+    'Marketing Funnels',
+    'Conversion Rate Optimization (CRO)',
+    'Email Marketing',
+    'Marketing Automation',
+    'Analytics & Attribution',
+    'Landing Page Optimization'
+  ],
+  'Content Marketing & Copywriting': [
+    'Long-Form Content (Blogs, Guides)',
+    'Short-Form Content (Ads, Social Posts)',
+    'SEO Content Writing',
+    'Brand Storytelling',
+    'Technical & Product Copy',
+    'AI-Assisted Content Creation'
+  ],
+  'Social Media Marketing': [
+    'Platform Strategy (Instagram, LinkedIn, X)',
+    'Content Calendars',
+    'Community Management',
+    'Paid Social Ads',
+    'Influencer Collaborations',
+    'Social Analytics'
+  ],
+  'Growth Marketing': [
+    'Experimentation & A/B Testing',
+    'User Acquisition Channels',
+    'Retention & Engagement',
+    'Viral & Referral Loops',
+    'Lifecycle Marketing',
+    'Data-Driven Growth'
+  ],
+  'Brand Management': [
+    'Brand Positioning',
+    'Brand Messaging',
+    'Visual Identity',
+    'Brand Equity Measurement',
+    'Reputation Management',
+    'Brand Consistency'
+  ],
+  'SEO & SEM': [
+    'On-Page SEO',
+    'Technical SEO',
+    'Keyword Research',
+    'Google Ads & PPC',
+    'Link Building',
+    'Search Analytics'
+  ],
+  'Performance Marketing (Ads & Funnels)': [
+    'Paid Search & Display Ads',
+    'Funnel Optimization',
+    'Retargeting Campaigns',
+    'ROAS & CAC Analysis',
+    'Ad Creative Testing',
+    'Marketing Attribution Models'
+  ],
+  'Market Research & Consumer Insights': [
+    'Primary Research',
+    'Survey Design',
+    'User Interviews',
+    'Data Interpretation',
+    'Behavioral Analysis',
+    'Market Segmentation'
+  ],
+  'Influencer & Community Marketing': [
+    'Influencer Identification',
+    'Campaign Management',
+    'Creator Economy',
+    'Community Building',
+    'Brand Advocacy',
+    'ROI Measurement'
+  ],
+
+  // PRODUCT MANAGEMENT
+  'Product Strategy & Vision': [
+    'Market Opportunity Analysis',
+    'Product Positioning',
+    'Competitive Analysis',
+    'Long-Term Roadmaps',
+    'Business Model Design',
+    'OKRs & KPIs'
+  ],
+  'User Research & Customer Discovery': [
+    'User Interviews',
+    'Surveys & Feedback Loops',
+    'Persona Creation',
+    'Problem Validation',
+    'Usability Testing',
+    'Customer Journey Mapping'
+  ],
+  'Roadmapping & Prioritization': [
+    'Feature Prioritization Frameworks',
+    'Backlog Management',
+    'Release Planning',
+    'Trade-Off Analysis',
+    'Stakeholder Alignment',
+    'Roadmap Tools'
+  ],
+  'Agile & Scrum Methodologies': [
+    'Sprint Planning',
+    'Scrum Ceremonies',
+    'User Stories & Epics',
+    'Agile Metrics',
+    'Cross-Functional Collaboration',
+    'Scaled Agile (SAFe)'
+  ],
+  'UX/UI Collaboration': [
+    'Wireframing & Prototyping',
+    'Design Systems',
+    'Accessibility Standards',
+    'Design Review Processes',
+    'Product-Design Handoffs',
+    'UX Metrics'
+  ],
+  'Product Analytics': [
+    'Event Tracking',
+    'Funnel Analysis',
+    'Retention Metrics',
+    'Cohort Analysis',
+    'A/B Testing',
+    'Data-Driven Decisions'
+  ],
+  'Go-To-Market Strategy': [
+    'Launch Planning',
+    'Pricing Strategy',
+    'Sales Enablement',
+    'Marketing Alignment',
+    'Customer Onboarding',
+    'Post-Launch Analysis'
+  ],
+  'Stakeholder Management': [
+    'Cross-Team Communication',
+    'Leadership Reporting',
+    'Conflict Resolution',
+    'Expectation Management',
+    'Vendor & Partner Coordination',
+    'Executive Alignment'
+  ],
+  'Product Growth & Scaling': [
+    'Growth Loops',
+    'Platform Scaling',
+    'Monetization Strategies',
+    'International Expansion',
+    'Performance Optimization',
+    'Technical Debt Management'
+  ],
+
+  // EDUCATION
+  'Teaching & Instructional Design': [
+    'Lesson Planning',
+    'Active Learning Methods',
+    'Bloom\'s Taxonomy',
+    'Classroom Management',
+    'Digital Pedagogy',
+    'Assessment Alignment'
+  ],
+  'Curriculum Development': [
+    'Curriculum Frameworks',
+    'Outcome-Based Education',
+    'Syllabus Design',
+    'Industry Alignment',
+    'Content Structuring',
+    'Continuous Improvement'
+  ],
+  'Educational Technology (EdTech)': [
+    'Learning Management Systems (LMS)',
+    'Online Course Platforms',
+    'AI in Education',
+    'Adaptive Learning',
+    'Gamification',
+    'EdTech Product Design'
+  ],
+  'Assessment & Evaluation': [
+    'Formative & Summative Assessment',
+    'Rubric Design',
+    'Learning Analytics',
+    'Exam Design',
+    'Feedback Mechanisms',
+    'Competency-Based Evaluation'
+  ],
+  'Student Engagement Strategies': [
+    'Active Learning Tools',
+    'Gamified Learning',
+    'Peer Learning',
+    'Motivation Techniques',
+    'Classroom Technology',
+    'Student Feedback Systems'
+  ],
+  'Online & Blended Learning': [
+    'MOOC Design',
+    'Hybrid Teaching Models',
+    'Video-Based Learning',
+    'Virtual Class Management',
+    'Asynchronous Learning',
+    'Learner Progress Tracking'
+  ],
+  'Academic Research': [
+    'Research Methodology',
+    'Literature Review',
+    'Data Collection Techniques',
+    'Academic Writing',
+    'Publishing & Peer Review',
+    'Research Ethics'
+  ],
+  'Training & Corporate Learning': [
+    'Employee Training Programs',
+    'Learning Needs Analysis',
+    'Skill Gap Assessment',
+    'Learning Path Design',
+    'Corporate LMS',
+    'Training Evaluation'
+  ],
+  'Mentoring & Coaching': [
+    'One-on-One Mentoring',
+    'Career Guidance',
+    'Skill Development Coaching',
+    'Feedback & Reflection',
+    'Leadership Coaching',
+    'Personal Development Plans'
+  ]
+
+
+Step 5: Candidate Level 
+Developing
+Proficient
+Expert
+
+
+Step 6: Strength Areas
+
+TECHNOLOGY (9 strengths)
+Problem Solving & Logical Thinking
+Coding & Debugging Skills
+System Design Thinking
+Technical Communication
+Learning New Technologies Quickly
+Attention to Detail
+Team Collaboration
+Algorithmic Thinking
+Performance Optimization
+FINANCE (9 strengths)
+Analytical & Quantitative Thinking
+Financial Literacy
+Risk Assessment Skills
+Decision Making Under Uncertainty
+Attention to Accuracy
+Data Interpretation
+Ethical Judgment
+Strategic Thinking
+Client Communication
+MARKETING (9 strengths)
+Storytelling & Creativity
+Data-Driven Decision Making
+Persuasive Communication
+Consumer Psychology Understanding
+Campaign Planning
+A/B Testing & Optimization
+Trend Analysis
+Brand Thinking
+Collaboration & Cross-Team Work
+PRODUCT MANAGEMENT (9 strengths)
+Leadership & Ownership
+Strategic Thinking
+User-Centric Mindset
+Decision Making
+Communication & Alignment
+Problem Framing
+Data Interpretation
+Cross-Functional Collaboration
+Prioritization Skills
+EDUCATION (9 strengths)
+Communication & Explanation Skills
+Empathy & Patience
+Subject Matter Expertise
+Lesson Planning
+Adaptability
+Mentoring Ability
+Critical Thinking
+Classroom / Group Management
+Continuous Learning Mindset
+
+Step 7: Learning Preference
+Trial & Error Projects - Learn by doing with hands-on projects
+Reading & Study - Theory-first structured learning
+Balanced Approach - Mix of theory and practice
+
+
+Step 9: Experience Summary
+Open text area to describe professional background and accomplishments

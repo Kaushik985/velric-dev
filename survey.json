@@ -1,0 +1,675 @@
+{
+    "success": true,
+    "surveyData": {
+        "id": "175b6195-bd62-4dbd-b338-46e31f469028",
+        "user_id": "d7fe2233-a390-40c1-85ef-4482157825b8",
+        "full_name": "Testing",
+        "education_level": "Bachelors Degree",
+        "industry": "Finance",
+        "mission_focus": [
+            "Quantitative Development & Analysis",
+            "Fintech Platform Development"
+        ],
+        "strength_areas": [
+            "Programming & Software Development",
+            "Performance Optimization",
+            "Algorithm Development"
+        ],
+        "learning_preference": "reading",
+        "portfolio": {
+            "url": "http://localhost:3000/onboard/survey",
+            "file": null
+        },
+        "experience_summary": "This is me just testing to confirm it works fine",
+        "platform_connections": {
+            "github": {
+                "error": null,
+                "avatar": "",
+                "userId": "",
+                "loading": false,
+                "profile": {},
+                "username": "",
+                "connected": false
+            },
+            "codesignal": {
+                "error": null,
+                "score": null,
+                "avatar": "",
+                "userId": "",
+                "loading": false,
+                "profile": {},
+                "username": "",
+                "connected": false
+            },
+            "hackerrank": {
+                "rank": null,
+                "error": null,
+                "avatar": "",
+                "userId": "",
+                "loading": false,
+                "profile": {},
+                "username": "",
+                "connected": false
+            }
+        },
+        "metadata": {
+            "started_at": 1772304260998,
+            "completed_at": 1772304376513,
+            "interactions": [
+                {
+                    "step": 7,
+                    "action": "next_step",
+                    "timeSpent": 93344,
+                    "timestamp": 1772304348796
+                },
+                {
+                    "data": {
+                        "strengthAreas": {
+                            "error": "Please select at least 3 strengths",
+                            "value": [],
+                            "touched": true
+                        }
+                    },
+                    "step": 8,
+                    "action": "field_update",
+                    "timestamp": 1772304349109
+                },
+                {
+                    "data": {
+                        "strengthAreas": {
+                            "error": "Please select at least 2 more",
+                            "value": [
+                                "Programming & Software Development"
+                            ],
+                            "touched": true
+                        }
+                    },
+                    "step": 8,
+                    "action": "field_update",
+                    "timestamp": 1772304350134
+                },
+                {
+                    "data": {
+                        "strengthAreas": {
+                            "error": "Please select at least 1 more",
+                            "value": [
+                                "Programming & Software Development",
+                                "Performance Optimization"
+                            ],
+                            "touched": true
+                        }
+                    },
+                    "step": 8,
+                    "action": "field_update",
+                    "timestamp": 1772304350559
+                },
+                {
+                    "data": {
+                        "strengthAreas": {
+                            "error": null,
+                            "value": [
+                                "Programming & Software Development",
+                                "Performance Optimization",
+                                "Algorithm Development"
+                            ],
+                            "touched": true
+                        }
+                    },
+                    "step": 8,
+                    "action": "field_update",
+                    "timestamp": 1772304350951
+                },
+                {
+                    "step": 8,
+                    "action": "next_step",
+                    "timeSpent": 96833,
+                    "timestamp": 1772304352284
+                },
+                {
+                    "data": {
+                        "learningPreference": {
+                            "error": "Please select a preference",
+                            "value": "",
+                            "touched": true
+                        }
+                    },
+                    "step": 9,
+                    "action": "field_update",
+                    "timestamp": 1772304352594
+                },
+                {
+                    "data": {
+                        "learningPreference": {
+                            "error": null,
+                            "value": "reading",
+                            "touched": true
+                        }
+                    },
+                    "step": 9,
+                    "action": "field_update",
+                    "timestamp": 1772304353692
+                },
+                {
+                    "step": 9,
+                    "action": "next_step",
+                    "timeSpent": 99140,
+                    "timestamp": 1772304354591
+                },
+                {
+                    "data": {
+                        "type": {
+                            "error": null,
+                            "value": "technical",
+                            "touched": true
+                        },
+                        "level": {
+                            "error": null,
+                            "value": "Developing",
+                            "touched": true
+                        },
+                        "isDraft": true,
+                        "savedAt": null,
+                        "fullName": {
+                            "error": null,
+                            "value": "Testing",
+                            "touched": true
+                        },
+                        "headshot": {
+                            "file": null,
+                            "fileError": null,
+                            "filePreview": null,
+                            "uploadedUrl": null,
+                            "fileProgress": 0,
+                            "uploadStatus": null,
+                            "uploadedFilename": null
+                        },
+                        "industry": {
+                            "error": null,
+                            "value": "Finance",
+                            "touched": true
+                        },
+                        "subAreas": {
+                            "error": null,
+                            "value": [
+                                "Derivatives Pricing Models",
+                                "Backtesting Frameworks",
+                                "Digital Banking Platforms",
+                                "Insurance Technology",
+                                "Lending & Credit Platforms"
+                            ],
+                            "touched": true
+                        },
+                        "portfolio": {
+                            "url": "http://localhost:3000/onboard/survey",
+                            "file": null,
+                            "urlError": null,
+                            "fileError": null,
+                            "filePreview": null,
+                            "uploadedUrl": null,
+                            "fileProgress": 0,
+                            "uploadStatus": null,
+                            "uploadedFilename": null
+                        },
+                        "startedAt": 1772304260998,
+                        "updatedAt": 1772304353692,
+                        "totalSteps": 12,
+                        "completedAt": null,
+                        "currentStep": 10,
+                        "submitError": null,
+                        "interactions": [
+                            {
+                                "step": 7,
+                                "action": "next_step",
+                                "timeSpent": 93344,
+                                "timestamp": 1772304348796
+                            },
+                            {
+                                "data": {
+                                    "strengthAreas": {
+                                        "error": "Please select at least 3 strengths",
+                                        "value": [],
+                                        "touched": true
+                                    }
+                                },
+                                "step": 8,
+                                "action": "field_update",
+                                "timestamp": 1772304349109
+                            },
+                            {
+                                "data": {
+                                    "strengthAreas": {
+                                        "error": "Please select at least 2 more",
+                                        "value": [
+                                            "Programming & Software Development"
+                                        ],
+                                        "touched": true
+                                    }
+                                },
+                                "step": 8,
+                                "action": "field_update",
+                                "timestamp": 1772304350134
+                            },
+                            {
+                                "data": {
+                                    "strengthAreas": {
+                                        "error": "Please select at least 1 more",
+                                        "value": [
+                                            "Programming & Software Development",
+                                            "Performance Optimization"
+                                        ],
+                                        "touched": true
+                                    }
+                                },
+                                "step": 8,
+                                "action": "field_update",
+                                "timestamp": 1772304350559
+                            },
+                            {
+                                "data": {
+                                    "strengthAreas": {
+                                        "error": null,
+                                        "value": [
+                                            "Programming & Software Development",
+                                            "Performance Optimization",
+                                            "Algorithm Development"
+                                        ],
+                                        "touched": true
+                                    }
+                                },
+                                "step": 8,
+                                "action": "field_update",
+                                "timestamp": 1772304350951
+                            },
+                            {
+                                "step": 8,
+                                "action": "next_step",
+                                "timeSpent": 96833,
+                                "timestamp": 1772304352284
+                            },
+                            {
+                                "data": {
+                                    "learningPreference": {
+                                        "error": "Please select a preference",
+                                        "value": "",
+                                        "touched": true
+                                    }
+                                },
+                                "step": 9,
+                                "action": "field_update",
+                                "timestamp": 1772304352594
+                            },
+                            {
+                                "data": {
+                                    "learningPreference": {
+                                        "error": null,
+                                        "value": "reading",
+                                        "touched": true
+                                    }
+                                },
+                                "step": 9,
+                                "action": "field_update",
+                                "timestamp": 1772304353692
+                            },
+                            {
+                                "step": 9,
+                                "action": "next_step",
+                                "timeSpent": 99140,
+                                "timestamp": 1772304354591
+                            }
+                        ],
+                        "isSubmitting": false,
+                        "missionFocus": {
+                            "error": null,
+                            "value": [
+                                "Quantitative Development & Analysis",
+                                "Fintech Platform Development"
+                            ],
+                            "options": [],
+                            "touched": true,
+                            "questionText": ""
+                        },
+                        "strengthAreas": {
+                            "error": null,
+                            "value": [
+                                "Programming & Software Development",
+                                "Performance Optimization",
+                                "Algorithm Development"
+                            ],
+                            "touched": true
+                        },
+                        "educationLevel": {
+                            "error": null,
+                            "value": "Bachelors Degree",
+                            "touched": true
+                        },
+                        "timeSpentPerStep": {
+                            "7": 93344,
+                            "8": 96833,
+                            "9": 99140
+                        },
+                        "yearOfGraduation": {
+                            "error": null,
+                            "value": 2030,
+                            "touched": true
+                        },
+                        "experienceSummary": {
+                            "error": null,
+                            "value": "",
+                            "touched": false
+                        },
+                        "learningPreference": {
+                            "error": null,
+                            "value": "reading",
+                            "touched": true
+                        },
+                        "joiningAvailability": {
+                            "error": null,
+                            "value": "2 weeks",
+                            "touched": true
+                        },
+                        "platformConnections": {
+                            "github": {
+                                "error": null,
+                                "avatar": "",
+                                "userId": "",
+                                "loading": false,
+                                "profile": {},
+                                "username": "",
+                                "connected": false
+                            },
+                            "codesignal": {
+                                "error": null,
+                                "score": null,
+                                "avatar": "",
+                                "userId": "",
+                                "loading": false,
+                                "profile": {},
+                                "username": "",
+                                "connected": false
+                            },
+                            "hackerrank": {
+                                "rank": null,
+                                "error": null,
+                                "avatar": "",
+                                "userId": "",
+                                "loading": false,
+                                "profile": {},
+                                "username": "",
+                                "connected": false
+                            }
+                        },
+                        "logisticsPreferences": {
+                            "error": null,
+                            "touched": true,
+                            "currentCity": {
+                                "error": null,
+                                "value": "Ancud",
+                                "touched": true
+                            },
+                            "currentState": {
+                                "error": null,
+                                "value": "Los Lagos",
+                                "touched": true
+                            },
+                            "currentRegion": {
+                                "error": null,
+                                "value": "Ancud, Los Lagos, Chile",
+                                "touched": true
+                            },
+                            "currentCountry": {
+                                "error": null,
+                                "value": "Chile",
+                                "touched": true
+                            },
+                            "workPreference": {
+                                "error": null,
+                                "value": "hybrid",
+                                "touched": true
+                            },
+                            "legalWorkRegions": {
+                                "error": null,
+                                "value": [
+                                    "Ancud, Los Lagos, Chile"
+                                ],
+                                "touched": true
+                            },
+                            "preferredTimezone": {
+                                "error": null,
+                                "value": "",
+                                "touched": true
+                            },
+                            "relocationRegions": {
+                                "error": null,
+                                "value": "",
+                                "touched": true
+                            },
+                            "preferredLocations": {
+                                "error": null,
+                                "value": [],
+                                "touched": true
+                            },
+                            "relocationOpenness": {
+                                "error": null,
+                                "value": "internationally",
+                                "touched": true
+                            },
+                            "sponsorshipRegions": {
+                                "error": null,
+                                "value": [],
+                                "touched": true
+                            },
+                            "legalAuthorizedWork": {
+                                "error": null,
+                                "value": "yes",
+                                "touched": true
+                            },
+                            "requiresSponsorship": {
+                                "error": null,
+                                "value": "yes",
+                                "touched": true
+                            },
+                            "sponsorshipDependsText": {
+                                "error": null,
+                                "value": "",
+                                "touched": true
+                            },
+                            "remoteWorkInternational": {
+                                "error": null,
+                                "value": "",
+                                "touched": true
+                            },
+                            "sponsorshipConsideration": {
+                                "error": null,
+                                "value": "yes",
+                                "touched": true
+                            }
+                        },
+                        "programmingLanguages": {
+                            "error": null,
+                            "value": [
+                                "JavaScript",
+                                "TypeScript"
+                            ],
+                            "touched": true
+                        },
+                        "interviewAvailability": {
+                            "error": null,
+                            "value": [],
+                            "touched": false,
+                            "timezone": "Africa/Lagos"
+                        }
+                    },
+                    "step": 10,
+                    "action": "field_update",
+                    "timestamp": 1772304361588
+                },
+                {
+                    "step": "summary",
+                    "action": "...51 interactions omitted...",
+                    "timestamp": 1772304376513
+                },
+                {
+                    "data": {
+                        "experienceSummary": {
+                            "error": null,
+                            "value": "This is me just testing to confirm it wor",
+                            "touched": true
+                        }
+                    },
+                    "step": 11,
+                    "action": "field_update",
+                    "timestamp": 1772304371397
+                },
+                {
+                    "data": {
+                        "experienceSummary": {
+                            "error": null,
+                            "value": "This is me just testing to confirm it work",
+                            "touched": true
+                        }
+                    },
+                    "step": 11,
+                    "action": "field_update",
+                    "timestamp": 1772304371492
+                },
+                {
+                    "data": {
+                        "experienceSummary": {
+                            "error": null,
+                            "value": "This is me just testing to confirm it works",
+                            "touched": true
+                        }
+                    },
+                    "step": 11,
+                    "action": "field_update",
+                    "timestamp": 1772304371581
+                },
+                {
+                    "data": {
+                        "experienceSummary": {
+                            "error": null,
+                            "value": "This is me just testing to confirm it works ",
+                            "touched": true
+                        }
+                    },
+                    "step": 11,
+                    "action": "field_update",
+                    "timestamp": 1772304371672
+                },
+                {
+                    "data": {
+                        "experienceSummary": {
+                            "error": null,
+                            "value": "This is me just testing to confirm it works f",
+                            "touched": true
+                        }
+                    },
+                    "step": 11,
+                    "action": "field_update",
+                    "timestamp": 1772304371764
+                },
+                {
+                    "data": {
+                        "experienceSummary": {
+                            "error": null,
+                            "value": "This is me just testing to confirm it works fi",
+                            "touched": true
+                        }
+                    },
+                    "step": 11,
+                    "action": "field_update",
+                    "timestamp": 1772304371864
+                },
+                {
+                    "data": {
+                        "experienceSummary": {
+                            "error": null,
+                            "value": "This is me just testing to confirm it works fin",
+                            "touched": true
+                        }
+                    },
+                    "step": 11,
+                    "action": "field_update",
+                    "timestamp": 1772304371924
+                },
+                {
+                    "data": {
+                        "experienceSummary": {
+                            "error": null,
+                            "value": "This is me just testing to confirm it works fine",
+                            "touched": true
+                        }
+                    },
+                    "step": 11,
+                    "action": "field_update",
+                    "timestamp": 1772304371997
+                },
+                {
+                    "data": {
+                        "experienceSummary": {
+                            "error": null,
+                            "value": "This is me just testing to confirm it works fine\n",
+                            "touched": true
+                        }
+                    },
+                    "step": 11,
+                    "action": "field_update",
+                    "timestamp": 1772304372149
+                },
+                {
+                    "step": 11,
+                    "action": "next_step",
+                    "timeSpent": 118479,
+                    "timestamp": 1772304373930
+                }
+            ],
+            "total_time_spent": 515083
+        },
+        "created_at": "2026-02-28T18:18:04.219",
+        "is_dev": true,
+        "updated_at": "2026-02-28T18:46:21.198",
+        "resume_json": null,
+        "interview_availability": {
+            "timezone": "Africa/Lagos",
+            "timeSlots": []
+        },
+        "level": "Developing",
+        "logistics_preferences": {
+            "current_city": "Ancud",
+            "current_state": "Los Lagos",
+            "current_region": "Ancud, Los Lagos, Chile",
+            "current_country": "Chile",
+            "work_preference": "hybrid",
+            "preferred_regions": [],
+            "legal_work_regions": [
+                "Ancud, Los Lagos, Chile"
+            ],
+            "preferred_timezone": null,
+            "relocation_regions": null,
+            "relocation_openness": "internationally",
+            "sponsorship_regions": [],
+            "requires_sponsorship": "yes",
+            "legal_authorized_work": "yes",
+            "sponsorship_depends_text": null,
+            "remote_work_international": null,
+            "sponsorship_consideration": "yes"
+        },
+        "mission_prompt": "\"Hello Testing! Based on your strong background in programming and software development, combined with your focus on the finance industry, your mission is to enhance your skills in quantitative development and fintech platform development. Start by diving deep into reading resources that explore advanced derivatives pricing models and effective backtesting frameworks. Simultaneously, expand your knowledge in digital banking platforms and insurance technology. Set specific goals to apply your programming expertise in developing algorithms that can optimize lending and credit platforms. Your journey will not only solidify your technical skills but also prepare you for innovative roles in the evolving fintech landscape.\"",
+        "mission_subareas": [
+            "Derivatives Pricing Models",
+            "Backtesting Frameworks",
+            "Digital Banking Platforms",
+            "Insurance Technology",
+            "Lending & Credit Platforms"
+        ],
+        "type": "technical",
+        "current_step": 11,
+        "year_of_graduation": 2030,
+        "joining_availability": "2 weeks",
+        "company": null,
+        "programming_languages": [
+            "JavaScript",
+            "TypeScript"
+        ]
+    }
+}

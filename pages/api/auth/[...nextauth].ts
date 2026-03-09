@@ -1,0 +1,203 @@
+import NextAuth, { NextAuthOptions } from "next-auth";
+import GoogleProvider from "next-auth/providers/google";
+import { storeGoogleTokens } from "@/lib/googleOAuth";
+import { getPooledAnonClient } from "@/lib/pooledAnonClient";
+
+// Global refresh lock to prevent concurrent token refreshes
+let isRefreshingToken = false;
+let refreshTokenPromise: Promise<any> | null = null;
+let lastRefreshAttempt = 0;
+const MIN_REFRESH_INTERVAL = 5000; // Minimum 5 seconds between refresh attempts
+
+export const authOptions: NextAuthOptions = {
+  providers: [
+    GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      authorization: {
+        params: {
+          prompt: "consent", // Changed to 'consent' to ensure refresh token is issued
+          access_type: "offline", // Required for refresh token
+          response_type: "code",
+          scope: "openid profile email https://www.googleapis.com/auth/calendar.events",
+        }
+      },
+    }),
+  ],
+  callbacks: {
+    async signIn({ user, account, profile }) {
+      // Store Google OAuth tokens when user signs in
+      // Note: We'll store tokens after user is created/retrieved in the callback page
+      // This ensures we have the correct user ID from the database
+      if (account && account.provider === "google" && account.access_token) {
+        // Tokens are stored in JWT and will be available in session
+        // They will be stored in database in the callback page after user is created/retrieved
+      }
+      // Don't create user here - let the callback page handle it based on mode
+      // This allows us to distinguish between signup and login
+      return true;
+    },
+    async session({ session, token }) {
+      // Session callback - user data will be loaded in the callback page
+      // We don't need to fetch user here as it will be handled in the callback
+      if (session.user && token.sub) {
+        (session as any).user.id = token.sub;
+        (session as any).accessToken = token.accessToken;
+        (session as any).refreshToken = token.refreshToken;
+        (session as any).expiresAt = token.expiresAt;
+        
+        // Log session tokens for debugging
+        if (token.accessToken) {
+          console.log('[NextAuth] Session - Tokens available:', {
+            hasAccessToken: !!token.accessToken,
+            hasRefreshToken: !!token.refreshToken,
+            expiresAt: token.expiresAt ? new Date(token.expiresAt as number).toISOString() : null,
+            userId: token.sub,
+            email: session.user.email,
+          });
+        } else {
+          console.warn('[NextAuth] Session - No access token in session!', {
+            userId: token.sub,
+            email: session.user.email,
+            tokenKeys: Object.keys(token),
+          });
+        }
+      }
+      return session;
+    },
+    async jwt({ token, user, account }) {
+      if (account && user) {
+        // Initial sign-in: store tokens from account
+        token.accessToken = account.access_token;
+        token.refreshToken = account.refresh_token;
+        token.id = account.providerAccountId || user.id;
+        token.email = user.email;
+        // Store expires_at in milliseconds (account.expires_at is in seconds)
+        token.expiresAt = account.expires_at ? account.expires_at * 1000 : null;
+        
+        console.log('[NextAuth] JWT - Stored tokens on initial sign-in:', {
+          hasAccessToken: !!token.accessToken,
+          hasRefreshToken: !!token.refreshToken,
+          expiresAt: token.expiresAt ? new Date(token.expiresAt as number).toISOString() : null,
+          userId: token.id,
+          email: token.email,
+        });
+      } else if (token.accessToken) {
+        // Subsequent requests: tokens should already be in token
+        // Check if token is expired and refresh if needed
+        if (token.expiresAt && (token.expiresAt as number) < Date.now()) {
+          const now = Date.now();
+          const timeSinceLastAttempt = now - lastRefreshAttempt;
+          
+          // Skip refresh if attempted too recently (rate limiting)
+          if (timeSinceLastAttempt < MIN_REFRESH_INTERVAL) {
+            console.log(`[NextAuth] JWT - Skipping refresh (${timeSinceLastAttempt}ms since last attempt, min: ${MIN_REFRESH_INTERVAL}ms)`);
+            return token;
+          }
+          
+          console.log('[NextAuth] JWT - Token expired, attempting refresh...');
+          
+          // Use refresh lock to prevent concurrent refresh attempts (Supabase only allows one use)
+          if (isRefreshingToken && refreshTokenPromise) {
+            console.log('[NextAuth] JWT - Waiting for in-flight refresh...');
+            try {
+              const result = await Promise.race([
+                refreshTokenPromise,
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Refresh timeout')), 10000))
+              ]);
+              return result || token;
+            } catch (error) {
+              console.warn('[NextAuth] JWT - In-flight refresh failed or timed out:', error);
+              return token;
+            }
+          }
+
+          isRefreshingToken = true;
+          lastRefreshAttempt = now;
+          refreshTokenPromise = (async () => {
+            try {
+              const supabase = getPooledAnonClient();
+              const { data: sessionData, error: refreshError } = await supabase.auth.refreshSession({
+                refresh_token: token.refreshToken as string,
+              });
+
+              if (refreshError) {
+                // Handle different types of refresh errors
+                if (refreshError.status === 429) {
+                  // Rate limit - don't retry immediately
+                  console.error('[NextAuth JWT] Rate limited (429):', refreshError.message);
+                } else if (refreshError.status === 400) {
+                  // Invalid token - can't refresh, user needs to re-login
+                  console.error('[NextAuth JWT] Invalid refresh token (400):', refreshError.message);
+                  // Clear the token to force re-login
+                  token.refreshToken = null;
+                  token.accessToken = null;
+                } else {
+                  console.error('[NextAuth JWT] Error refreshing session:', refreshError);
+                }
+                return null;
+              }
+
+              if (!sessionData.session) {
+                console.error('[NextAuth JWT] No session data returned after refresh');
+                return null;
+              }
+
+              // Update token with new values
+              token.accessToken = sessionData.session.access_token;
+              token.refreshToken = sessionData.session.refresh_token;
+              token.expiresAt = sessionData.session.expires_at ? sessionData.session.expires_at * 1000 : null;
+
+              console.log('[NextAuth JWT] Token refreshed successfully');
+              return token;
+            } catch (error) {
+              console.error('[NextAuth JWT] Exception refreshing token:', error);
+              return null;
+            } finally {
+              isRefreshingToken = false;
+              refreshTokenPromise = null;
+            }
+          })();
+
+          await refreshTokenPromise;
+        }
+      }
+      return token;
+    },
+    async redirect({ url, baseUrl }) {
+      // Allow relative callback URLs (e.g., "/auth/callback?mode=login")
+      if (url.startsWith("/")) {
+        const fullUrl = `${baseUrl}${url}`;
+        return fullUrl;
+      }
+      
+      // Allow callback URLs on the same origin (full URLs)
+      try {
+        const urlObj = new URL(url);
+        const urlOrigin = urlObj.origin;
+        
+        // Compare origins - baseUrl might be just origin or full URL
+        const baseUrlOrigin = baseUrl.startsWith('http') 
+          ? new URL(baseUrl).origin 
+          : baseUrl;
+        
+        if (urlOrigin === baseUrlOrigin) {
+          return url;
+        }
+      } catch (error) {
+        console.error('[NextAuth Redirect] Error parsing URL:', error, { url });
+      }
+      
+      // Default: return baseUrl
+      return baseUrl;
+    },
+  },
+  pages: {
+    signIn: "/login",
+    error: "/login",
+  },
+  secret: process.env.NEXTAUTH_SECRET,
+};
+
+export default NextAuth(authOptions);
+
