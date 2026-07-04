@@ -56,12 +56,29 @@ module.exports = {
   				'3': 'hsl(var(--chart-3))',
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
-  			}
+  			},
+  			// Recruiter dashboard v2 (light) design tokens — spec:
+  			// Velric Recruiter Dashboard v2. `card`/`muted` are taken by the
+  			// shadcn hsl vars above, so these use distinct names.
+  			ink: '#111827',
+  			'ink-soft': '#6B7280',
+  			'ink-faint': '#9CA3AF',
+  			line: '#E5E7EB',
+  			page: '#F9FAFB',
+  			'purple-primary': '#7C3AED',
+  			'purple-light': '#8B5CF6',
+  			'purple-pale': '#EDE9FE',
+  			'purple-bg': '#F5F3FF',
+  			success: '#10B981',
+  			warn: '#F59E0B',
+  			danger: '#EF4444'
   		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			sm: 'calc(var(--radius) - 4px)',
+  			card: '12px',
+  			pill: '20px'
   		},
   		keyframes: {
   			marquee: {

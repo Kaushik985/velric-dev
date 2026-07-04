@@ -7,7 +7,8 @@ import {
   Settings,
   LogOut,
   Briefcase,
-  MessageSquare
+  MessageSquare,
+  Users
 } from 'lucide-react';
 import Image from 'next/image';
 import { performLogout } from '@/utils/authUtils';
@@ -19,9 +20,11 @@ interface RecruiterSidebarProps {
   onClose: () => void;
   isExpanded: boolean;
   onToggleExpand: () => void;
+  /** 'dark' (default glassmorphism) or 'light' (dashboard v2 spec). */
+  variant?: 'dark' | 'light';
 }
 
-export default function RecruiterSidebar({ activeTab, isOpen, onClose }: RecruiterSidebarProps) {
+export default function RecruiterSidebar({ activeTab, isOpen, onClose, variant = 'dark' }: RecruiterSidebarProps) {
   const router = useRouter();
   const { can } = usePermissions();
   const [unreadReplyCount, setUnreadReplyCount] = useState(0);
@@ -58,6 +61,7 @@ export default function RecruiterSidebar({ activeTab, isOpen, onClose }: Recruit
 
   const allNavItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, route: '/recruiter-dashboard' },
+    { id: 'pipeline', label: 'Pipeline', icon: Users, route: '/recruiter/dashboard' },
     { id: 'job-postings', label: 'Hiring Roles', icon: Briefcase, route: '/recruiter-job-postings' },
     { id: 'candidates', label: 'Candidates', icon: Search, route: '/recruiter/candidates' },
     { id: 'messaging', label: 'Company Chat', icon: MessageSquare, route: '/recruiter/messaging', requiredPermission: 'view' },
@@ -78,6 +82,7 @@ export default function RecruiterSidebar({ activeTab, isOpen, onClose }: Recruit
 
   const currentActiveTab = activeTab || (() => {
     const currentPath = router.pathname;
+    if (currentPath === '/recruiter/dashboard') return 'pipeline';
     if (currentPath === '/recruiter-job-postings') return 'job-postings';
     if (currentPath === '/recruiter/candidates') return 'candidates';
     if (currentPath === '/recruiter/messaging') return 'messaging';
@@ -99,7 +104,8 @@ export default function RecruiterSidebar({ activeTab, isOpen, onClose }: Recruit
       {/* Sidebar */}
       <aside
         className={`
-          fixed top-0 left-0 h-full bg-[#0D0D0D] border-r border-white/10 z-50
+          fixed top-0 left-0 h-full z-50
+          ${variant === 'light' ? 'bg-white border-r border-line' : 'bg-[#0D0D0D] border-r border-white/10'}
           transition-all duration-300 ease-in-out
           ${isOpen ? 'translate-x-0 w-64' : '-translate-x-full'}
           lg:translate-x-0 lg:w-20
@@ -107,7 +113,7 @@ export default function RecruiterSidebar({ activeTab, isOpen, onClose }: Recruit
         `}
       >
         {/* Logo */}
-        <div className="mb-12 h-20 border-b border-white/10 flex justify-center items-center ">
+        <div className={`mb-12 h-20 border-b flex justify-center items-center ${variant === 'light' ? 'border-line' : 'border-white/10'}`}>
           <div className="w-12 h-12 rounded-full flex items-center justify-center p-2">
             <Image
               src="/assets/trans%20logo.png"
@@ -148,13 +154,21 @@ export default function RecruiterSidebar({ activeTab, isOpen, onClose }: Recruit
                   title={item.label}
                 >
                   <div className={`w-12 h-12 flex items-center justify-center rounded-md transition-all ${
-                    isActive
-                      ? 'bg-gradient-to-br from-purple-500/10 to-transparent border border-white/5'
-                      : 'hover:bg-gradient-to-br hover:from-purple-500/5 hover:to-transparent'
+                    variant === 'light'
+                      ? isActive
+                        ? 'bg-purple-pale'
+                        : 'hover:bg-page'
+                      : isActive
+                        ? 'bg-gradient-to-br from-purple-500/10 to-transparent border border-white/5'
+                        : 'hover:bg-gradient-to-br hover:from-purple-500/5 hover:to-transparent'
                   }`}>
                     <Icon
                       strokeWidth={1.1}
-                      className={`w-6 h-6 transition-colors ${isActive ? 'text-white' : 'text-gray-400 group-hover:text-gray-200'}`}
+                      className={`w-6 h-6 transition-colors ${
+                        variant === 'light'
+                          ? isActive ? 'text-purple-primary' : 'text-ink-faint group-hover:text-ink-soft'
+                          : isActive ? 'text-white' : 'text-gray-400 group-hover:text-gray-200'
+                      }`}
                     />
                   </div>
 
@@ -177,7 +191,7 @@ export default function RecruiterSidebar({ activeTab, isOpen, onClose }: Recruit
                   )}
 
                   {/* Tooltip */}
-                  <div className="hidden lg:block absolute left-full ml-4 px-3 py-2 bg-white/10 backdrop-blur-md text-white text-sm rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap z-50 border border-white/20">
+                  <div className={`hidden lg:block absolute left-full ml-4 px-3 py-2 text-sm rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap z-50 border ${variant === 'light' ? 'bg-ink text-white border-ink' : 'bg-white/10 backdrop-blur-md text-white border-white/20'}`}>
                     {item.label}
                     {item.id === 'messaging' && unreadChatCount > 0 && (
                       <span className="ml-2 text-[#C084FC]">({unreadChatCount})</span>
@@ -205,16 +219,20 @@ export default function RecruiterSidebar({ activeTab, isOpen, onClose }: Recruit
                   title={item.label}
                 >
                   <div className={`w-12 h-12 flex items-center justify-center rounded-2xl transition-colors ${
-                    isActive ? 'bg-white/10' : ''
+                    isActive ? (variant === 'light' ? 'bg-purple-pale' : 'bg-white/10') : ''
                   }`}>
                     <Icon
                       strokeWidth={1.1}
-                      className={`w-6 h-6 ${isActive ? 'text-white' : 'text-gray-400'}`}
+                      className={`w-6 h-6 ${
+                        variant === 'light'
+                          ? isActive ? 'text-purple-primary' : 'text-ink-faint'
+                          : isActive ? 'text-white' : 'text-gray-400'
+                      }`}
                     />
                   </div>
 
                   {/* Tooltip */}
-                  <div className="hidden lg:block absolute left-full ml-4 px-3 py-2 bg-white/10 backdrop-blur-md text-white text-sm rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap z-50 border border-white/20">
+                  <div className={`hidden lg:block absolute left-full ml-4 px-3 py-2 text-sm rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap z-50 border ${variant === 'light' ? 'bg-ink text-white border-ink' : 'bg-white/10 backdrop-blur-md text-white border-white/20'}`}>
                     {item.label}
                   </div>
                 </button>
@@ -230,10 +248,10 @@ export default function RecruiterSidebar({ activeTab, isOpen, onClose }: Recruit
             className="relative w-12 h-12 flex items-center justify-center focus:outline-none group"
             title="Logout"
           >
-            <LogOut strokeWidth={1.5} className="w-6 h-6 text-gray-400 hover:text-white transition-colors" />
+            <LogOut strokeWidth={1.5} className={`w-6 h-6 transition-colors ${variant === 'light' ? 'text-ink-faint hover:text-ink' : 'text-gray-400 hover:text-white'}`} />
 
             {/* Tooltip */}
-            <div className="hidden lg:block absolute left-full ml-4 px-3 py-2 bg-white/10 backdrop-blur-md text-white text-sm rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap z-50 border border-white/20">
+            <div className={`hidden lg:block absolute left-full ml-4 px-3 py-2 text-sm rounded-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all whitespace-nowrap z-50 border ${variant === 'light' ? 'bg-ink text-white border-ink' : 'bg-white/10 backdrop-blur-md text-white border-white/20'}`}>
               Logout
             </div>
           </button>

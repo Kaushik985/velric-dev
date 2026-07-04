@@ -8,23 +8,27 @@ import { useRoleChangeSocket } from '@/hooks/useRoleChangeSocket';
 interface RecruiterDashboardLayoutProps {
   children: ReactNode;
   activeTab?: string;
+  /** 'dark' (default glassmorphism) or 'light' (dashboard v2 spec: #F9FAFB page, white surfaces). */
+  variant?: 'dark' | 'light';
 }
 
-export default function RecruiterDashboardLayout({ children, activeTab = 'dashboard' }: RecruiterDashboardLayoutProps) {
+export default function RecruiterDashboardLayout({ children, activeTab = 'dashboard', variant = 'dark' }: RecruiterDashboardLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   useRoleChangeSocket();
 
   return (
-    <div className="min-h-screen bg-[#0D0D0D] relative overflow-hidden">
+    <div className={`min-h-screen relative overflow-hidden ${variant === 'light' ? 'bg-page' : 'bg-[#0D0D0D]'}`}>
       {/* Notification Centers */}
       <RecruiterNotificationCenter />
       <ChatNotificationCenter />
 
-      {/* Subtle Background Gradient */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[800px] h-[800px] bg-purple-500/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-purple-600/3 rounded-full blur-[100px]" />
-      </div>
+      {/* Subtle Background Gradient (dark variant only) */}
+      {variant === 'dark' && (
+        <div className="fixed inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/4 w-[800px] h-[800px] bg-purple-500/5 rounded-full blur-[120px]" />
+          <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-purple-600/3 rounded-full blur-[100px]" />
+        </div>
+      )}
 
       {/* Sidebar */}
       <RecruiterSidebar
@@ -33,6 +37,7 @@ export default function RecruiterDashboardLayout({ children, activeTab = 'dashbo
         onClose={() => setSidebarOpen(false)}
         isExpanded={false}
         onToggleExpand={() => {}}
+        variant={variant}
       />
 
       {/* Top Bar */}
@@ -40,6 +45,7 @@ export default function RecruiterDashboardLayout({ children, activeTab = 'dashbo
         onMenuClick={() => setSidebarOpen(!sidebarOpen)}
         sidebarExpanded={false}
         activeTab={activeTab}
+        variant={variant}
       />
 
       {/* Main Content */}

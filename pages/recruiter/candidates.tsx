@@ -1128,19 +1128,13 @@ function CandidatesPageContent() {
       const userData = JSON.parse(userDataStr);
       const recruiterId = userData.id;
 
-      const response = await fetch('/api/recruiter/candidate-decision', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          recruiterId,
-          candidateId: selectedCandidate.id,
-          candidateName: selectedCandidate.name,
-          type: decisionType,
-          data: formData,
-        }),
+      const result = await api.post('/api/recruiter/candidate-decision', {
+        recruiterId,
+        candidateId: selectedCandidate.id,
+        candidateName: selectedCandidate.name,
+        type: decisionType,
+        data: formData,
       });
-
-      const result = await response.json();
 
       if (result.success) {
         showSnackbar(

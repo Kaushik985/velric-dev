@@ -733,6 +733,11 @@ export async function queueV1GradingJob(
             userId,
             missionId,
           });
+
+          // If this was the last open recruiter-assigned mission for a job,
+          // advance the candidate's pipeline status (system actor, non-blocking).
+          const { maybeMarkMissionCompleted } = await import("@/lib/status/missionCompletion");
+          await maybeMarkMissionCompleted(userId, missionId);
         } catch (err) {
           console.warn("[Background Grading] Failed to update user_mission status:", err);
         }

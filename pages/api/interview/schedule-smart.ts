@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { computeNextStage } from '@/lib/interviewStages';
 import { getPooledSupabaseClient } from '@/lib/pooledSupabaseClient';
+import { transitionCandidateStatus } from '@/lib/status/statusService';
 
 type ScheduleSmartRequest = {
   recruiterId: string;
@@ -157,6 +158,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     if (progressError) {
       console.error('[schedule-smart] progress upsert error', progressError);
+    }
+
+    // Scheduling an interview moves the candidate to the interview stage.
+    // The interview flow sends its own notifications, so skip the generic
+    // status inbox message.
+    const transition = await transitionCandidateStatus({
+      candidateId: body.candidateId,
+      jobPostingId: body.jobPostingId,
+      toStatus: 'moved_to_interview',
+      actorId: body.recruiterId,
+      actorType: 'recruiter',
+      recruiterId: body.recruiterId,
+      httpServer: (res as any).socket?.server,
+      skipInbox: true,
+    });
+    if (!transition.ok) {
+      console.error('[schedule-smart] status transition failed:', transition.error);
     }
 
     return res.status(201).json({ success: true, data: inserted });

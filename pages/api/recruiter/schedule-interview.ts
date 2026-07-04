@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { supabase, USE_DUMMY } from "@/lib/supabaseClient";
 import { computeNextStage } from '@/lib/interviewStages';
+import { transitionCandidateStatus } from '@/lib/status/statusService';
 
 type ScheduleInterviewResponse =
   | {
@@ -843,6 +844,23 @@ export default async function handler(
 
         if (progressError) {
           console.error('[INTERVIEW] progress upsert error', progressError);
+        }
+
+        // Scheduling an interview moves the candidate to the interview stage.
+        // The interview request itself notifies the candidate, so the generic
+        // status inbox message is skipped.
+        const transition = await transitionCandidateStatus({
+          candidateId: interviewRequest.candidate_id,
+          jobPostingId: interviewRequest.job_posting_id,
+          toStatus: 'moved_to_interview',
+          actorId: interviewRequest.recruiter_id,
+          actorType: 'recruiter',
+          recruiterId: interviewRequest.recruiter_id,
+          httpServer: (res as any).socket?.server,
+          skipInbox: true,
+        });
+        if (!transition.ok) {
+          console.error('[INTERVIEW] status transition failed:', transition.error);
         }
       }
     } catch (e) {

@@ -1,20 +1,38 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { getPooledSupabaseClient } from '@/lib/pooledSupabaseClient';
+import { withAuth } from '@/lib/apiAuth';
 import { canSendOffer, canSendRejection, canRequestSecondRound } from '@/utils/interviewValidation';
+import { generateDecisionInboxMessage } from '@/lib/status/statusMessages';
+import { transitionCandidateStatus } from '@/lib/status/statusService';
 
+/**
+ * Records a recruiter decision artifact (offer terms / rejection / second
+ * interview) and, for offer/reject, drives the candidate's pipeline status
+ * through the status service (which owns mission + interview cancellation and
+ * realtime fan-out). The decision row keeps the artifact data (salary, reason,
+ * feedback); candidate_job_progress.overall_status is the pipeline truth.
+ */
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
   }
 
+  // Security: the recruiter identity comes from the auth token, never the body.
+  const user = await withAuth(req, res);
+  if (!user) return;
+  if (!user.is_recruiter) {
+    return res.status(403).json({ success: false, error: 'Recruiter access required.' });
+  }
+
   try {
-    const { recruiterId, candidateId, candidateName, type, data, interviewRequestId, jobPostingId } = req.body;
+    const { candidateId, candidateName, type, data, interviewRequestId, jobPostingId } = req.body;
+    const recruiterId = user.id;
 
     // Validate required fields
-    if (!recruiterId || !candidateId || !type) {
+    if (!candidateId || !type) {
       return res.status(400).json({
         success: false,
-        error: 'Missing required fields: recruiterId, candidateId, type',
+        error: 'Missing required fields: candidateId, type',
       });
     }
 
@@ -60,14 +78,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
     }
 
-    // Get recruiter name for inbox message
-    const { data: recruiterData } = await supabase
-      .from('users')
-      .select('name')
-      .eq('id', recruiterId)
-      .single();
-
-    const recruiterName = recruiterData?.name || 'Recruiter';
+    const recruiterName = user.name || 'Recruiter';
 
     // Prepare decision record
     const decisionRecord: any = {
@@ -113,8 +124,38 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     console.log('[Recruiter Decision] Decision saved:', insertedDecision.id);
 
+    // Drive the pipeline status. The decision flow writes its own (richer)
+    // inbox message below, so the transition skips the generic one. Mission and
+    // interview cancellation on rejection happen inside the transition RPC.
+    let statusTransition: any = null;
+    if (jobPostingId && (type === 'offer' || type === 'reject')) {
+      const result = await transitionCandidateStatus({
+        candidateId,
+        jobPostingId,
+        toStatus: type === 'offer' ? 'offer' : 'rejected',
+        actorId: recruiterId,
+        actorType: 'recruiter',
+        reason: type === 'reject' ? data?.rejectionReason ?? null : null,
+        recruiterId,
+        recruiterName,
+        candidateName,
+        httpServer: (res as any).socket?.server,
+        skipInbox: true,
+      });
+      if (!result.ok) {
+        console.error('[Recruiter Decision] Status transition failed:', result.error);
+      } else {
+        statusTransition = {
+          fromStatus: result.fromStatus,
+          toStatus: result.toStatus,
+          cancelledMissions: result.cancelledMissions,
+          cancelledInterviews: result.cancelledInterviews,
+        };
+      }
+    }
+
     // Create inbox message for candidate
-    const inboxMessage = generateInboxMessage(type, data, recruiterName, candidateName);
+    const inboxMessage = generateDecisionInboxMessage(type, data, recruiterName, candidateName);
 
     const inboxRecord = {
       candidate_id: candidateId,
@@ -144,6 +185,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       success: true,
       decision: insertedDecision,
       message: insertedMessage,
+      statusTransition,
     });
   } catch (error: any) {
     console.error('[Recruiter Decision] Unexpected error:', error);
@@ -153,38 +195,4 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       details: error.message,
     });
   }
-}
-
-// Helper function to generate inbox message content
-function generateInboxMessage(
-  type: string,
-  data: any,
-  recruiterName: string,
-  candidateName: string
-): { title: string; message: string } {
-  const name = candidateName || 'there';
-
-  if (type === 'offer') {
-    return {
-      title: `🎉 Job Offer: ${data.jobTitle}`,
-      message: `Hi ${name},\n\nGreat news! ${recruiterName} has extended a job offer for the position of ${data.jobTitle}.\n\n**Salary:** ${data.salary}\n**Start Date:** ${data.startDate}\n\n${data.offerDetails ? `**Details:**\n${data.offerDetails}\n\n` : ''}Please review the offer and respond at your earliest convenience.\n\nCongratulations!`,
-    };
-  } else if (type === 'reject') {
-    const reasonText = data.rejectionReason
-      ? `\n\n**Reason:** ${data.rejectionReason.replace(/-/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}`
-      : '';
-    const feedbackText = data.feedback ? `\n\n**Feedback:**\n${data.feedback}` : '';
-
-    return {
-      title: `Application Update`,
-      message: `Hi ${name},\n\nThank you for your interest in the position. After careful consideration, ${recruiterName} has decided to move forward with other candidates at this time.${reasonText}${feedbackText}\n\nWe appreciate the time you invested in the interview process and wish you the best in your job search.`,
-    };
-  } else if (type === 'second-interview') {
-    return {
-      title: `📅 Second Interview Request`,
-      message: `Hi ${name},\n\n${recruiterName} would like to schedule a second interview with you!\n\n**Date:** ${data.interviewDate}\n**Time:** ${data.interviewTime}\n**Type:** ${data.interviewType}\n\n${data.interviewNotes ? `**Notes:**\n${data.interviewNotes}\n\n` : ''}Please confirm your availability.\n\nLooking forward to speaking with you!`,
-    };
-  }
-
-  return { title: 'New Message', message: 'You have a new message from a recruiter.' };
 }
